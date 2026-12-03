@@ -1,21 +1,24 @@
-import { CHAPTERS, findLesson } from '../data/curriculum.js';
+import { CHAPTERS, VOLUMES, findLesson } from '../data/curriculum.js';
 import { store } from '../store.js';
 import { esc } from '../ui.js';
 
 export function homeView(root) {
   const p = store.profile;
   const last = p.lastLesson ? findLesson(p.lastLesson) : null;
-  const cards = CHAPTERS.map((ch) => {
+  const card = (ch) => {
     const pr = store.chapterProgress(ch);
     return `<a class="chapter-card" href="#/chapter/${ch.id}" style="--c:${ch.color}">
       <div class="ring" style="--pct:${pr.pct}"><span>${ch.icon}</span></div>
       <div class="cc-body">
-        <small>${ch.id <= 5 ? 'Chương ' + ch.id : ''} • ${esc(ch.sub)}</small>
+        <small>${esc(ch.label)} • ${esc(ch.sub)}</small>
         <h3>${esc(ch.title)}</h3>
         <div class="bar"><i style="width:${pr.pct}%"></i></div>
         <small>${pr.done}/${pr.total} bài đã luyện</small>
       </div></a>`;
-  }).join('');
+  };
+  const sections = VOLUMES.map((v) => `
+    <h2 class="section-title">${v.icon} ${esc(v.title)}</h2>
+    <div class="grid">${CHAPTERS.filter((c) => c.vol === v.vol).map(card).join('')}</div>`).join('');
 
   root.innerHTML = `
     <section class="hero">
@@ -28,6 +31,5 @@ export function homeView(root) {
       </div>
       <div class="mascot" aria-hidden="true">🦉</div>
     </section>
-    <h2 class="section-title">📚 Toán 7 – Tập một</h2>
-    <div class="grid">${cards}</div>`;
+    ${sections}`;
 }

@@ -1,4 +1,4 @@
-import { findLesson, topicFor } from '../data/curriculum.js';
+import { findLesson, topicFor, coverIds } from '../data/curriculum.js';
 import { loadLesson } from '../data/lessons/index.js';
 import { WIDGETS } from '../widgets/index.js';
 import { generate, hasGenerator } from '../generators.js';
@@ -15,6 +15,7 @@ export async function lessonView(root, lid) {
   if (!found) return notFound(root);
   const { chapter, lesson } = found;
   store.setLast(lid);
+  root.classList.add('narrow');
   const content = await loadLesson(lid);
   let tab = content ? 'learn' : 'practice';
 
@@ -91,8 +92,26 @@ export async function lessonView(root, lid) {
   }
 
   // ---------- LUYỆN TẬP ----------
-  function renderPractice() {
-    let qs = content ? shuffle(content.questions) : generate(lesson, 8);
+  // Bài có nội dung: dùng bộ câu hỏi của bài. Bài ôn tập: trộn câu hỏi biên soạn sẵn của các bài gốc
+  // với câu hỏi sinh tự động (nếu có) để mỗi lần làm là một bộ khác.
+  async function practiceQuestions() {
+    if (content) return shuffle(content.questions);
+    const pool = [];
+    for (const id of coverIds(lesson)) {
+      if (id === lesson.id) continue;
+      const c = await loadLesson(id);
+      if (c) pool.push(...c.questions);
+    }
+    const gen = generate(lesson, 8);
+    const stat = shuffle(pool);
+    const take = gen.length ? 4 : 8;
+    const out = [...stat.slice(0, take), ...gen].slice(0, 8);
+    const seen = new Set();
+    return shuffle(out.filter((q) => !seen.has(q.q) && seen.add(q.q)));
+  }
+
+  async function renderPractice() {
+    const qs = await practiceQuestions();
     if (!qs.length) {
       pane.innerHTML = `<div class="card center"><div class="big-emoji">🛠️</div><h2>Bài này đang được biên soạn</h2>
         <p>Bạn vẫn có thể luyện tập với AI nhé!</p><button class="btn primary" id="toai">🤖 Sang bài tập AI</button></div>`;

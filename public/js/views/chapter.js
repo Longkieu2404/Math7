@@ -13,6 +13,7 @@ export function chapterView(root, cid) {
     const hasContent = AVAILABLE.has(l.id);
     const badge = l.type === 'review' ? '🏆' : l.type === 'activity' ? '🧪' : l.no.replace(/^\D+/, '');
     const tag = hasContent ? '<span class="tag good">✨ Bài giảng tương tác</span>'
+      : l.type === 'review' ? '<span class="tag">🔁 Ôn tập + AI</span>'
       : (hasGenerator(l) || l.type !== 'activity') ? '<span class="tag">🤖 Luyện cùng AI</span>' : '';
     return `<a class="lesson-row ${l.type || ''}" href="#/lesson/${l.id}">
       <span class="badge" style="background:${ch.color}">${badge}</span>
@@ -25,7 +26,7 @@ export function chapterView(root, cid) {
     <a class="back-link" href="#/">← Tất cả chương</a>
     <div class="chapter-head" style="--c:${ch.color}">
       <div class="big-emoji">${ch.icon}</div>
-      <div><small>${ch.id <= 5 ? 'Chương ' + ch.id : 'Thực hành'} • ${esc(ch.sub)}</small><h1>${esc(ch.title)}</h1>
+      <div><small>${esc(ch.label)} • ${esc(ch.sub)}</small><h1>${esc(ch.title)}</h1>
         <div class="bar light"><i style="width:${pr.pct}%"></i></div></div>
     </div>
     <div class="lesson-list">${rows}</div>`;
