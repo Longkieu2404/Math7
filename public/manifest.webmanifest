@@ -1,0 +1,12 @@
+{
+  "name": "Toán 7 – Học vui",
+  "short_name": "Toán 7",
+  "description": "Học Toán lớp 7 (Kết nối tri thức với cuộc sống)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ff",
+  "theme_color": "#6c5ce7",
+  "lang": "vi",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
