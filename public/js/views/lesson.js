@@ -15,6 +15,7 @@ export async function lessonView(root, lid) {
   if (!found) return notFound(root);
   const { chapter, lesson } = found;
   store.setLast(lid);
+  root.classList.add('narrow');
   const content = await loadLesson(lid);
   let tab = content ? 'learn' : 'practice';
 
