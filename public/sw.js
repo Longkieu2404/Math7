@@ -1,5 +1,5 @@
 // Service worker: luôn ưu tiên bản mới từ mạng; chỉ dùng bản lưu khi mất mạng.
-const CACHE = 'toan7-v2';
+const CACHE = 'toan7-v4';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 

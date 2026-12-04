@@ -21,7 +21,7 @@ export function toast(msg, type = 'info') {
   t.textContent = msg;
   t.className = `toast show ${type}`;
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => { t.className = 'toast'; }, 3200);
+  toast._t = setTimeout(() => { t.className = 'toast'; }, Math.max(3200, String(msg).length * 55));
 }
 
 export function stars(n, max = 3) {

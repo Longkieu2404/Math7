@@ -34,3 +34,16 @@ export async function generateAI({ chapter, lesson, count = 6, level = 'foundati
   if (!qs.length) throw new Error('AI trả về dữ liệu rỗng');
   return qs;
 }
+
+/** Thông báo lỗi dễ hiểu cho học sinh; chi tiết kĩ thuật in ra console để người quản trị xem. */
+export function aiErrorMessage(e) {
+  console.error('[AI]', e?.code, e?.message, e);
+  const code = String(e?.code || '');
+  if (code.endsWith('not-found')) return 'Máy chủ AI chưa được cài đặt. Bạn hãy luyện bằng “Bài luyện tập” nhé (thầy cô/phụ huynh: xem README, Bước 7).';
+  if (code.endsWith('unauthenticated')) return 'Bạn cần đăng nhập để dùng bài tập AI.';
+  if (code.endsWith('resource-exhausted') && e.message) return e.message;
+  if (code.endsWith('permission-denied')) return 'Tài khoản chưa được phép dùng AI.';
+  if (code.endsWith('invalid-argument')) return 'Yêu cầu chưa hợp lệ, bạn thử lại nhé.';
+  if (code.endsWith('unavailable') || code.endsWith('internal') || code.endsWith('deadline-exceeded')) return 'AI đang bận hoặc chưa kết nối được. Bạn thử lại sau, hoặc làm “Bài luyện tập” trước nhé.';
+  return 'Chưa tạo được bài tập AI. Bạn làm “Bài luyện tập” trước nhé.';
+}
